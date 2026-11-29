@@ -481,7 +481,7 @@
     "BR:20261129:08:08:033297e8a391a6e320dfc45b84e0baca630bc6c8d28242289320501710438c53"
   ],
   "last_error": null,
-  "last_tick_at": "2026-11-29T04:57:28.545433+00:00",
+  "last_tick_at": "2026-11-29T04:58:50.892526+00:00",
   "races": {
     "202611290101": {
       "eligible_roster": true,
@@ -51878,10 +51878,21 @@
           "status": "review_ready"
         }
       },
+      "deadline_changes": [
+        {
+          "current": "2026-11-29T13:58:00+09:00",
+          "evidence": {
+            "obtained_at": "2026-11-29T04:58:50.797151+00:00",
+            "sha256": "b0c770085bed5dbd8cbe72002ff86f6ba45d455b77a5bf2c63691907b5533e35",
+            "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=9&_edge_minute=29932138"
+          },
+          "previous": "2026-11-29T13:55:00+09:00"
+        }
+      ],
       "deadline_evidence": {
-        "obtained_at": "2026-11-29T04:48:32.407043+00:00",
-        "sha256": "0ff3fd232e13edfba4e46feca3528079bb41359ce9f3cb93192ef75d4cb33bfb",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=8&_edge_minute=29932128"
+        "obtained_at": "2026-11-29T04:58:50.797151+00:00",
+        "sha256": "b0c770085bed5dbd8cbe72002ff86f6ba45d455b77a5bf2c63691907b5533e35",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=9&_edge_minute=29932138"
       },
       "eligible_roster": true,
       "errors": {
@@ -52166,6 +52177,12 @@
           "racer_id": "3643"
         }
       ],
+      "snapshot_deadlines": {
+        "28a5fbd45b88ae2d75034bbd89896525dcb70e9ed19af5a15ed1d8de6ecbd684": "2026-11-29T13:55:00+09:00",
+        "6f8ef1d56e60fded084673d0fb2474ae4d70622a5ca585cdf1128c5f445c3bb9": "2026-11-29T13:55:00+09:00",
+        "ce739136e8dce63ed3ff6f00619c260c2023be1b49baa334df193d5b76a39dd7": "2026-11-29T13:55:00+09:00",
+        "d271fc16940705a439ad33c8ae7775ecd3eeeaeef6f8fce21081fde567e353a1": "2026-11-29T13:55:00+09:00"
+      },
       "snapshots": {
         "t10": {
           "close_at": "2026-11-29T13:55:00+09:00",
@@ -54063,27 +54080,38 @@
           "version": "edge-full120-v2"
         }
       },
-      "start_at": "2026-11-29T13:55:00+09:00",
-      "start_time_jst": "13:55",
+      "start_at": "2026-11-29T13:58:00+09:00",
+      "start_time_jst": "13:58",
       "venue": "戸田",
       "venue_code": "02"
     },
     "202611290209": {
       "calibration_shadow": {},
+      "deadline_changes": [
+        {
+          "current": "2026-11-29T14:26:00+09:00",
+          "evidence": {
+            "obtained_at": "2026-11-29T04:58:50.797151+00:00",
+            "sha256": "b0c770085bed5dbd8cbe72002ff86f6ba45d455b77a5bf2c63691907b5533e35",
+            "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=9&_edge_minute=29932138"
+          },
+          "previous": "2026-11-29T14:23:00+09:00"
+        }
+      ],
       "deadline_evidence": {
-        "obtained_at": "2026-11-29T04:48:32.407043+00:00",
-        "sha256": "0ff3fd232e13edfba4e46feca3528079bb41359ce9f3cb93192ef75d4cb33bfb",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=8&_edge_minute=29932128"
+        "obtained_at": "2026-11-29T04:58:50.797151+00:00",
+        "sha256": "b0c770085bed5dbd8cbe72002ff86f6ba45d455b77a5bf2c63691907b5533e35",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=9&_edge_minute=29932138"
       },
       "eligible_roster": true,
       "exhibition_rejections": {
         "t30": "model_input_incomplete"
       },
       "preview_error": {
-        "at": "2026-11-29T04:48:31.467574+00:00",
+        "at": "2026-11-29T04:58:50.834060+00:00",
         "reason": "Official numeric field missing"
       },
-      "preview_status": "model_input_incomplete",
+      "preview_status": "official_source_unavailable",
       "race_date": "2026-11-29",
       "race_id": "BR:20261129:02:09",
       "race_name": "戸田特賞",
@@ -54117,6 +54145,9 @@
           "racer_id": "4483"
         }
       ],
+      "snapshot_deadlines": {
+        "b973aef3fdc76e0a9104f511ff42c5ecc74d4638ecbf66dc422d13bdb937aacc": "2026-11-29T14:23:00+09:00"
+      },
       "snapshots": {
         "t30": {
           "close_at": "2026-11-29T14:23:00+09:00",
@@ -54502,16 +54533,27 @@
           "version": "edge-full120-v2"
         }
       },
-      "start_at": "2026-11-29T14:23:00+09:00",
-      "start_time_jst": "14:23",
+      "start_at": "2026-11-29T14:26:00+09:00",
+      "start_time_jst": "14:26",
       "venue": "戸田",
       "venue_code": "02"
     },
     "202611290210": {
+      "deadline_changes": [
+        {
+          "current": "2026-11-29T14:55:00+09:00",
+          "evidence": {
+            "obtained_at": "2026-11-29T04:58:50.797151+00:00",
+            "sha256": "b0c770085bed5dbd8cbe72002ff86f6ba45d455b77a5bf2c63691907b5533e35",
+            "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=9&_edge_minute=29932138"
+          },
+          "previous": "2026-11-29T14:52:00+09:00"
+        }
+      ],
       "deadline_evidence": {
-        "obtained_at": "2026-11-29T04:48:32.407043+00:00",
-        "sha256": "0ff3fd232e13edfba4e46feca3528079bb41359ce9f3cb93192ef75d4cb33bfb",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=8&_edge_minute=29932128"
+        "obtained_at": "2026-11-29T04:58:50.797151+00:00",
+        "sha256": "b0c770085bed5dbd8cbe72002ff86f6ba45d455b77a5bf2c63691907b5533e35",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=9&_edge_minute=29932138"
       },
       "eligible_roster": true,
       "race_date": "2026-11-29",
@@ -54545,16 +54587,27 @@
         }
       ],
       "snapshots": {},
-      "start_at": "2026-11-29T14:52:00+09:00",
-      "start_time_jst": "14:52",
+      "start_at": "2026-11-29T14:55:00+09:00",
+      "start_time_jst": "14:55",
       "venue": "戸田",
       "venue_code": "02"
     },
     "202611290211": {
+      "deadline_changes": [
+        {
+          "current": "2026-11-29T15:23:00+09:00",
+          "evidence": {
+            "obtained_at": "2026-11-29T04:58:50.797151+00:00",
+            "sha256": "b0c770085bed5dbd8cbe72002ff86f6ba45d455b77a5bf2c63691907b5533e35",
+            "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=9&_edge_minute=29932138"
+          },
+          "previous": "2026-11-29T15:20:00+09:00"
+        }
+      ],
       "deadline_evidence": {
-        "obtained_at": "2026-11-29T04:48:32.407043+00:00",
-        "sha256": "0ff3fd232e13edfba4e46feca3528079bb41359ce9f3cb93192ef75d4cb33bfb",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=8&_edge_minute=29932128"
+        "obtained_at": "2026-11-29T04:58:50.797151+00:00",
+        "sha256": "b0c770085bed5dbd8cbe72002ff86f6ba45d455b77a5bf2c63691907b5533e35",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=9&_edge_minute=29932138"
       },
       "eligible_roster": true,
       "race_date": "2026-11-29",
@@ -54588,16 +54641,27 @@
         }
       ],
       "snapshots": {},
-      "start_at": "2026-11-29T15:20:00+09:00",
-      "start_time_jst": "15:20",
+      "start_at": "2026-11-29T15:23:00+09:00",
+      "start_time_jst": "15:23",
       "venue": "戸田",
       "venue_code": "02"
     },
     "202611290212": {
+      "deadline_changes": [
+        {
+          "current": "2026-11-29T15:58:00+09:00",
+          "evidence": {
+            "obtained_at": "2026-11-29T04:58:50.797151+00:00",
+            "sha256": "b0c770085bed5dbd8cbe72002ff86f6ba45d455b77a5bf2c63691907b5533e35",
+            "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=9&_edge_minute=29932138"
+          },
+          "previous": "2026-11-29T15:55:00+09:00"
+        }
+      ],
       "deadline_evidence": {
-        "obtained_at": "2026-11-29T04:48:32.407043+00:00",
-        "sha256": "0ff3fd232e13edfba4e46feca3528079bb41359ce9f3cb93192ef75d4cb33bfb",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=8&_edge_minute=29932128"
+        "obtained_at": "2026-11-29T04:58:50.797151+00:00",
+        "sha256": "b0c770085bed5dbd8cbe72002ff86f6ba45d455b77a5bf2c63691907b5533e35",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261129&jcd=02&rno=9&_edge_minute=29932138"
       },
       "eligible_roster": true,
       "race_date": "2026-11-29",
@@ -54631,8 +54695,8 @@
         }
       ],
       "snapshots": {},
-      "start_at": "2026-11-29T15:55:00+09:00",
-      "start_time_jst": "15:55",
+      "start_at": "2026-11-29T15:58:00+09:00",
+      "start_time_jst": "15:58",
       "venue": "戸田",
       "venue_code": "02"
     },
