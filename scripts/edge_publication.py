@@ -6,6 +6,8 @@ import json
 import shutil
 import subprocess
 import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 
 class DataPublisher:
@@ -20,6 +22,40 @@ class DataPublisher:
     push_verify_attempts = 5
     push_verify_seconds = 2
     bootstrap_fetch_timeout_seconds = 300
+    jst = timezone(timedelta(hours=9))
+
+    @classmethod
+    def bootstrap_state_paths(cls):
+        today = datetime.now(timezone.utc).astimezone(cls.jst).date()
+        cls.bootstrap_day_names = {
+            today.isoformat() + ".json",
+            (today - timedelta(days=1)).isoformat() + ".json",
+        }
+        paths = [
+            "/state/edge_v2/index.json",
+            "/state/edge_v2/calibration/",
+            "/state/edge_v2/forward-stops/",
+            "/state/edge_v2/recovery/",
+            "/state/edge_v2/resume-history/",
+            "/state/edge_v2/stop-history/",
+            "/state/edge_v2/summaries/",
+            "/state/edge_v2/forward-paused.json",
+            "/vercel.json",
+            "/web/vercel.json",
+        ]
+        paths.extend("/state/edge_v2/days/" + name for name in sorted(cls.bootstrap_day_names))
+        return paths
+
+    def copy_state_to_data_branch(self):
+        source = self.root / "state/edge_v2"
+        destination = self.folder / "state/edge_v2"
+
+        def ignore(path, names):
+            if Path(path) == source / "days":
+                return [name for name in names if name not in self.bootstrap_day_names]
+            return []
+
+        shutil.copytree(source, destination, dirs_exist_ok=True, ignore=ignore)
 
     def __init__(self, root, folder):
         self.root, self.folder = root, folder
@@ -30,10 +66,11 @@ class DataPublisher:
         exists = probe.returncode == 0
         if exists:
             self.git(
-                root, "fetch", "--depth", "1", "origin", self.branch,
-                timeout=self.bootstrap_fetch_timeout_seconds,
+                root, "fetch", "--filter=blob:none", "--no-tags", "--depth", "1",
+                "origin", self.branch, timeout=self.bootstrap_fetch_timeout_seconds,
             )
-            self.git(root, "worktree", "add", "--detach", str(folder), "FETCH_HEAD")
+            self.git(root, "worktree", "add", "--no-checkout", "--detach", str(folder), "FETCH_HEAD")
+            self.git(folder, "sparse-checkout", "set", "--no-cone", *self.bootstrap_state_paths())
         else:
             self.git(root, "worktree", "add", "--detach", str(folder), "HEAD")
         self.revision = self.git(folder, "rev-parse", "HEAD").stdout.strip()
@@ -193,8 +230,8 @@ class DataPublisher:
         return evidence
 
     def persist(self):
-        shutil.copytree(self.root / "state/edge_v2", self.folder / "state/edge_v2", dirs_exist_ok=True)
-        self.git(self.folder, "add", "--", "state/edge_v2", "vercel.json", "web/vercel.json")
+        self.copy_state_to_data_branch()
+        self.git(self.folder, "add", "--sparse", "--", "state/edge_v2", "vercel.json", "web/vercel.json")
         if self.git(self.folder, "diff", "--cached", "--quiet", check=False).returncode == 1:
             self.git(self.folder, "commit", "-m", "Record EDGE observations without deploying the application")
             self.push_data_branch()

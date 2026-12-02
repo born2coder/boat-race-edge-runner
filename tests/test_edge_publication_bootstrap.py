@@ -30,6 +30,12 @@ class PublicationBootstrapTests(unittest.TestCase):
 
             fetch = next(call for call in calls if call[0][0] == "fetch")
             self.assertEqual(fetch[2], 300)
+            self.assertIn("--filter=blob:none", fetch[0])
+            worktree = next(call for call in calls if call[0][:2] == ("worktree", "add"))
+            self.assertIn("--no-checkout", worktree[0])
+            sparse = next(call for call in calls if call[0][:2] == ("sparse-checkout", "set"))
+            self.assertIn("/state/edge_v2/calibration/", sparse[0])
+            self.assertEqual(len([path for path in sparse[0] if path.startswith("/state/edge_v2/days/")]), 2)
             ordinary = [call for call in calls if call[0][0] != "fetch"]
             self.assertTrue(all(call[2] == 90 for call in ordinary))
 
