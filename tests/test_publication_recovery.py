@@ -207,4 +207,20 @@ class PublicationRecoveryTests(unittest.TestCase):
             self.assertFalse(flow.defer_ingestion_failure(state, *second))
 
 
+    def test_control_timeout_only_defers_observation_only_once(self):
+        observation = {"snapshot": {"snapshot_id": "pending"}}
+        for observations, results, accepted in (
+            ([observation], [], True), ([], [], False), ([observation], [{}], False),
+        ):
+            state = {}
+            state["races"] = {"a": {"snapshots": {"t10": {"snapshot_id": "pending"}}}}
+            error = flow.urllib.error.HTTPError("https://example.test", 503, "", None, None)
+            error.forward_diagnostics = {"requestId": "r", "responseStatus": "recording_control_timeout"}
+            body = {"observations": observations, "results": results}
+            self.assertEqual(flow.defer_ingestion_failure(state, body, error), accepted)
+            if accepted:
+                self.assertEqual(state["forward_observations_ignored"], ["pending"])
+                self.assertFalse(flow.defer_ingestion_failure(state, body, error))
+
+
 if __name__ == "__main__": unittest.main()

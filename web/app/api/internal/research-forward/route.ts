@@ -1,5 +1,5 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
-import { recordObservation, settleRecordedRace } from "@/db/four-page-writer";
+import { readRecordingControl, recordObservation, settleRecordedRace } from "@/db/four-page-writer";
 import { supabaseRequest, SupabaseError } from "@/db/supabase";
 import { forwardPayload } from "@/lib/research-forward-payload";
 import { observationsFromSavedRace } from "@/lib/four-page-source";
@@ -50,6 +50,13 @@ export async function POST(request: Request) {
         return Response.json({ status: "replay_rejected" }, { status: 409 });
       throw error;
     }
+    // Fetch batch configuration before taking the write lease. The commit RPC
+    // still verifies the current recording control for each observation.
+    const observations = parsed.data.observations;
+    stage = "recording_control";
+    const control = observations.length ? await readRecordingControl(RULE_VERSION, MODEL_VERSION) : undefined;
+    if (observations.length && (!control?.recording_enabled || !control.approved_since))
+      return Response.json({ status: "paused" }, { status: 503 });
     stage = "admission";
     const admission = await rpc<string>("four_page_flow_begin", { p_lease: lease });
     if (admission!=="accepted") {
@@ -62,14 +69,13 @@ export async function POST(request: Request) {
     }
     admitted = true; let entries = 0, settled = 0;
     stage = "observations";
-    const observations = parsed.data.observations;
     for (let i=0; i<observations.length; i+=4) {
       const counts = await Promise.allSettled(observations.slice(i,i+4).map(async r => {
         const race = { ...r, snapshots: {}, receipts: { [r.snapshot.snapshot_id]: r.receipt } };
         return recordObservation({ snapshotId: r.snapshot.snapshot_id, raceId: r.race_id,
           raceDate: r.race_date, ruleVersion: RULE_VERSION, modelVersion: MODEL_VERSION,
           receivedAt: r.receipt,
-          observations: observationsFromSavedRace(race,r.snapshot,RULE_VERSION,DEFAULT_RULE.conservativeFactor) });
+          observations: observationsFromSavedRace(race,r.snapshot,RULE_VERSION,DEFAULT_RULE.conservativeFactor) }, control);
       }));
       // Wait for all DB writers before releasing or stopping the lease.
       for (const count of counts) { if (count.status==="rejected") throw count.reason; entries+=count.value; }
@@ -110,6 +116,11 @@ export async function POST(request: Request) {
         parsed.data.observations.length === 0 && parsed.data.results.length === 0) {
       return Response.json({ status: "heartbeat_nonce_timeout" }, { status: 503 });
     }
-    return Response.json({ status: "flow_failed" }, { status: 503 });
+    if (stage === "recording_control" && errorType === "TimeoutError" && parsed.data.results.length === 0) {
+      return Response.json({ status: "recording_control_timeout" }, { status: 503 });
+    }
+    return Response.json({ status: "flow_failed" }, {
+      status: 503, headers: { "X-Edge-Failure-Stage": stage, "X-Edge-Failure-Type": errorType },
+    });
   }
 }

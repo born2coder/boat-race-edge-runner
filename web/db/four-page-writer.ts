@@ -2,6 +2,22 @@ import "server-only";
 import { supabaseRequest, queryString } from "@/db/supabase";
 import { validateRule, firstPurchases, classify, type Observation, type OfficialResult, type Rule } from "@/lib/four-page";
 const read = <T>(table: string, query: Record<string,string|number>) => supabaseRequest<T>(table+"?"+queryString(query),{signal:AbortSignal.timeout(8000)},"service");
+type RecordingControl = {
+  approved_since: string | null;
+  recording_enabled: boolean;
+  settings: Rule;
+};
+
+export async function readRecordingControl(ruleVersion: string, modelVersion: string) {
+  const controls = await read<RecordingControl[]>("four_page_recording_control", {
+    select: "approved_since,recording_enabled,settings",
+    rule_version: "eq." + ruleVersion,
+    model_version: "eq." + modelVersion,
+    limit: 1,
+  });
+  return controls[0];
+}
+
 /** Only a future, explicitly approved runner may call this. Reads never call it. */
 export async function recordObservation(snapshot: {
   snapshotId: string;
@@ -11,23 +27,11 @@ export async function recordObservation(snapshot: {
   modelVersion: string;
   receivedAt: string;
   observations: Observation[];
-}) {
+}, control?: RecordingControl) {
   if (process.env.RESEARCH_FOUR_PAGE_RECORDING !== "1")
     throw Error("取得停止中");
   if (process.env.FOUR_PAGE_FIXTURE_FILE) throw Error("テスト画面から運転は開始できません。");
-  const controls = await read<
-    Array<{
-      approved_since: string | null;
-      recording_enabled: boolean;
-      settings: Rule;
-    }>
-  >("four_page_recording_control", {
-    select: "approved_since,recording_enabled,settings",
-    rule_version: "eq." + snapshot.ruleVersion,
-    model_version: "eq." + snapshot.modelVersion,
-    limit: 1,
-  });
-  const c = controls[0];
+  const c = control ?? await readRecordingControl(snapshot.ruleVersion, snapshot.modelVersion);
   if (!c?.recording_enabled || !c.approved_since)
     throw Error("新ルールの記録開始は未承認です。");
   const rule = validateRule(c.settings);

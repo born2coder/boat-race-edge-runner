@@ -176,3 +176,54 @@ test("only an empty heartbeat whose nonce write times out can be deferred",async
     for(const [key,value] of [["INGEST_SECRET",old.secret],["RESEARCH_FOUR_PAGE_RECORDING",old.gate]])value===undefined?delete process.env[key]:process.env[key]=value;
   }
 });
+
+test("an observation-only control read times out before admission or research writes", async (t) => {
+  const secret = process.env.INGEST_SECRET, gate = process.env.RESEARCH_FOUR_PAGE_RECORDING;
+  process.env.INGEST_SECRET = "test-only";
+  process.env.RESEARCH_FOUR_PAGE_RECORDING = "1";
+  t.after(() => {
+    if (secret === undefined) delete process.env.INGEST_SECRET;
+    else process.env.INGEST_SECRET = secret;
+    if (gate === undefined) delete process.env.RESEARCH_FOUR_PAGE_RECORDING;
+    else process.env.RESEARCH_FOUR_PAGE_RECORDING = gate;
+  });
+  const value = body(), now = new Date().toISOString();
+  value.observations = [{
+    race_id: `BR:${value.date.replaceAll("-", "")}:21:04`, race_date: value.date,
+    venue_code: "21", venue: "芦屋", race_no: 4, start_at: now, receipt: now,
+    snapshot: {
+      snapshot_id: "mock", version: p.MODEL_VERSION, phase: "t10", observed_at: now, computed_at: now,
+      request_started_at: now, official_update_time: "", minutes_before: 10,
+      combinations: Array(120).fill("1-2-3"), odds: Array(120).fill(10), morning: Array(120).fill(0.01),
+      exhibition: null, exhibition_source_ready_at: null,
+    },
+  }];
+  const calls = [];
+  const control = { approved_since: now, recording_enabled: true, settings: p.DEFAULT_RULE };
+  let timedOut = true;
+  const r = route(async path => {
+    calls.push(path);
+    return path === "rpc/four_page_flow_begin" ? "accepted" : true;
+  }, {
+    readRecordingControl: async () => {
+      calls.push("control");
+      if (timedOut) throw new DOMException("test timeout", "TimeoutError");
+      return control;
+    },
+    recordObservation: async (_observation, config) => {
+      assert.equal(config, control);
+      calls.push("record");
+      return 0;
+    },
+  });
+  let response = await r.POST(request(value));
+  assert.equal(response.status, 503);
+  assert.deepEqual(await response.json(), { status: "recording_control_timeout" });
+  assert.deepEqual(calls, ["ingestion_nonces", "control"]);
+  timedOut = false;
+  calls.length = 0;
+  response = await r.POST(request(value));
+  assert.equal(response.status, 200);
+  assert.deepEqual(calls, ["ingestion_nonces", "control", "rpc/four_page_flow_begin", "record",
+    "four_page_feed_status?on_conflict=race_date", "rpc/four_page_flow_end"]);
+});
