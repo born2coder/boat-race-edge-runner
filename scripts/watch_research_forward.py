@@ -190,11 +190,21 @@ def http_failure_details(error, body):
     try:
         response = json.loads(error.read(8192))
         if isinstance(response, dict) and response.get("status") in {
-            "rate_limited", "busy", "paused", "flow_failed", "heartbeat_nonce_timeout", "unauthorized",
+            "rate_limited", "busy", "paused", "flow_failed", "heartbeat_nonce_timeout", "recording_control_timeout", "unauthorized",
             "invalid_payload", "payload_too_large", "replay_rejected", "recorded"}:
             details["responseStatus"] = response["status"]
     except Exception:
         pass  # Diagnostic extraction must never replace the original failure.
+    if details.get("responseStatus") == "flow_failed" and error.headers:
+        for header, key, allowed in (
+            ("X-Edge-Failure-Stage", "failureStage", {"nonce", "recording_control", "admission", "observations",
+                "results", "feed_status", "completion"}),
+            ("X-Edge-Failure-Type", "failureType", {"SupabaseError", "TimeoutError", "AbortError", "TypeError",
+                "SyntaxError", "Error", "UnknownError"}),
+        ):
+            value = error.headers.get(header)
+            if value in allowed:
+                details[key] = value
     for header, key in (("Retry-After", "retryAfter"), ("X-Vercel-Id", "requestId")):
         value = error.headers.get(header) if error.headers else None
         if value and len(value) <= 200 and all(32 <= ord(c) < 127 for c in value):
@@ -203,7 +213,7 @@ def http_failure_details(error, body):
 
 
 def defer_ingestion_failure(state, body, error):
-    """Share one daily deferral across the two recognized ingestion failures."""
+    """Share one daily deferral across recognized ingestion failures."""
     details = getattr(error, "forward_diagnostics", {})
     if not details.get("requestId") or state.get("forward_ingestion_deferral") or body["results"]:
         return False
@@ -211,7 +221,9 @@ def defer_ingestion_failure(state, body, error):
                            and bool(body["observations"]))
     heartbeat_timeout = (error.code == 503 and details.get("responseStatus") == "heartbeat_nonce_timeout"
                          and not body["observations"])
-    if not (observation_failure or heartbeat_timeout):
+    control_timeout = (error.code == 503 and details.get("responseStatus") == "recording_control_timeout"
+                       and bool(body["observations"]))
+    if not (observation_failure or heartbeat_timeout or control_timeout):
         return False
     sent = set(state.get("forward_observations_sent", []))
     ignored = set(state.get("forward_observations_ignored", []))
