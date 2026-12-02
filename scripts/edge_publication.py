@@ -233,7 +233,7 @@ class DataPublisher:
         self.copy_state_to_data_branch()
         self.git(self.folder, "add", "--sparse", "--", "state/edge_v2", "vercel.json", "web/vercel.json")
         if self.git(self.folder, "diff", "--cached", "--quiet", check=False).returncode == 1:
-            self.git(self.folder, "commit", "-m", "Record EDGE observations without deploying the application")
+            self.git(self.folder, "-c", "gc.auto=0", "commit", "--quiet", "-m", "Record EDGE observations without deploying the application")
             self.push_data_branch()
         self.revision = self.git(self.folder, "rev-parse", "HEAD").stdout.strip()
         # Keep the old production UI alive until its receipt endpoint positively
