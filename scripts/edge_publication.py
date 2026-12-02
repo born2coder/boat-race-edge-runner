@@ -71,7 +71,6 @@ class DataPublisher:
             )
             self.git(root, "worktree", "add", "--no-checkout", "--detach", str(folder), "FETCH_HEAD")
             self.git(folder, "sparse-checkout", "set", "--no-cone", *self.bootstrap_state_paths())
-            self.git(folder, "checkout", "--detach", "FETCH_HEAD")
         else:
             self.git(root, "worktree", "add", "--detach", str(folder), "HEAD")
         self.revision = self.git(folder, "rev-parse", "HEAD").stdout.strip()
