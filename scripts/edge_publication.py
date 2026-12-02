@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import time
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 
 class DataPublisher:
