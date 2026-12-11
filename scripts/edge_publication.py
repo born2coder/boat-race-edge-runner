@@ -83,6 +83,9 @@ class DataPublisher:
             )
             self.git(root, "worktree", "add", "--no-checkout", "--detach", str(folder), "FETCH_HEAD")
             self.git(folder, "sparse-checkout", "set", "--no-cone", *state_paths)
+            # A no-checkout worktree has an empty index. Materialize the
+            # selected files and retain the other HEAD entries in the index.
+            self.git(folder, "reset", "--hard", "HEAD", timeout=self.bootstrap_fetch_timeout_seconds)
         else:
             self.git(root, "worktree", "add", "--detach", str(folder), "HEAD")
         self.revision = self.git(folder, "rev-parse", "HEAD").stdout.strip()
