@@ -23,6 +23,17 @@ class DataPublisher:
     push_verify_seconds = 2
     bootstrap_fetch_timeout_seconds = 300
     jst = timezone(timedelta(hours=9))
+    output_signals = (
+        "authentication failed", "permission denied", "repository not found",
+        "non-fast-forward", "fetch first", "remote rejected", "remote failure",
+        "failed to push some refs", "pre-receive hook declined", "cannot lock ref",
+        "connection reset", "remote end hung up", "unexpected disconnect",
+        "rpc failed", "http/2 stream", "tls connection", "timed out",
+        "could not resolve host", "empty reply from server", "broken pipe",
+        "internal server error", "service unavailable", "rate limit",
+        "fatal error in commit_refs", "failed to update ref", "repository size",
+        "file exceeds", "large files detected", "gh001", "gh006", "gh013",
+    )
 
     @classmethod
     def bootstrap_state_paths(cls):
@@ -60,6 +71,7 @@ class DataPublisher:
     def __init__(self, root, folder):
         self.root, self.folder = root, folder
         self.ready = False
+        state_paths = self.bootstrap_state_paths()
         probe = self.git(root, "ls-remote", "--exit-code", "--heads", "origin", self.branch, check=False)
         if probe.returncode not in (0, 2):
             raise RuntimeError("Data branch discovery failed")
@@ -70,7 +82,7 @@ class DataPublisher:
                 "origin", self.branch, timeout=self.bootstrap_fetch_timeout_seconds,
             )
             self.git(root, "worktree", "add", "--no-checkout", "--detach", str(folder), "FETCH_HEAD")
-            self.git(folder, "sparse-checkout", "set", "--no-cone", *self.bootstrap_state_paths())
+            self.git(folder, "sparse-checkout", "set", "--no-cone", *state_paths)
         else:
             self.git(root, "worktree", "add", "--detach", str(folder), "HEAD")
         self.revision = self.git(folder, "rev-parse", "HEAD").stdout.strip()
@@ -207,17 +219,6 @@ class DataPublisher:
         A denylist is insufficient: only known literal signals leave the runner.
         Hashes also distinguish empty output from repeated identical failures.
         """
-        signals = (
-            "authentication failed", "permission denied", "repository not found",
-            "non-fast-forward", "fetch first", "remote rejected", "remote failure",
-            "failed to push some refs", "pre-receive hook declined", "cannot lock ref",
-            "connection reset", "remote end hung up", "unexpected disconnect",
-            "rpc failed", "http/2 stream", "tls connection", "timed out",
-            "could not resolve host", "empty reply from server", "broken pipe",
-            "internal server error", "service unavailable", "rate limit",
-            "fatal error in commit_refs", "failed to update ref", "repository size",
-            "file exceeds", "large files detected", "gh001", "gh006", "gh013",
-        )
         evidence = {}
         for stream in ("stdout", "stderr"):
             value = getattr(result, stream, None) or ""
@@ -225,7 +226,7 @@ class DataPublisher:
             lowered = raw.decode("utf-8", errors="replace").lower()
             evidence[stream] = {
                 "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
-                "signals": [signal for signal in signals if signal in lowered],
+                "signals": [signal for signal in DataPublisher.output_signals if signal in lowered],
             }
         return evidence
 
