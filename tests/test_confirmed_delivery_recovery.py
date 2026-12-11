@@ -11,6 +11,32 @@ from scripts import watch_research_forward as flow
 
 
 class ConfirmedDeliveryRecoveryTests(unittest.TestCase):
+    def test_stopped_status_logs_only_allowlisted_git_evidence(self):
+        error = subprocess.CalledProcessError(1, ['git', 'push'])
+        error.edge_publication_diagnostics = {
+            'operation': 'push_edge_data', 'category': 'unknown',
+            'retryAttempted': False, 'returncode': 1,
+            'localHead': 'a' * 40, 'parentHead': 'b' * 40,
+            'remoteHeadBeforeRetry': 'c' * 40,
+            'secret': 'private-value',
+            'outputEvidence': {
+                'stdout': {'bytes': 0, 'sha256': 'd' * 64, 'signals': [],
+                           'raw': 'secret-output'},
+                'stderr': {'bytes': 42, 'sha256': 'e' * 64,
+                           'signals': ['rpc failed', 'secret-signal'],
+                           'raw': 'https://user:password@example.invalid'},
+            },
+        }
+        status = flow.stopped_status(error, 'persist_settlement', False)
+        self.assertEqual(status['stage'], 'persist_settlement')
+        self.assertFalse(status['checkpointSaved'])
+        self.assertEqual(status['git']['localHead'], 'a' * 40)
+        self.assertEqual(status['git']['outputEvidence']['stderr']['signals'], ['rpc failed'])
+        serialized = json.dumps(status)
+        for secret in ('private-value', 'secret-output', 'secret-signal', 'password',
+                       'example.invalid', 'raw'):
+            self.assertNotIn(secret, serialized)
+
     def fixture(self, root, *, stage='persist_delivery',
                 stderr='remote rejected; failed to push some refs', snapshots=None):
         code, remote = root / 'code', root / 'remote.git'
@@ -24,6 +50,7 @@ class ConfirmedDeliveryRecoveryTests(unittest.TestCase):
         git(code, 'add', '.'); git(code, 'commit', '-m', 'initial'); git(code, 'remote', 'add', 'origin', str(remote))
         git(code, 'push', '-u', 'origin', 'main')
         publisher = DataPublisher(code, root / 'data'); publisher.ready = True
+        publisher.bootstrap_day_names.add(path.name)
         publisher.persist()
         state['forward_last_send_completed_at'] = '2026-11-05T01:00:00Z'
         if snapshots:

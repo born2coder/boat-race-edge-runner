@@ -39,6 +39,49 @@ def ref_transaction_rejection(evidence):
     )
 
 
+def stopped_status(error, stage, checkpoint_saved):
+    """Return allowlisted diagnostics when the stop checkpoint cannot be saved."""
+    status = {"status": "stopped", "kind": type(error).__name__, "stage": stage,
+              "checkpointSaved": checkpoint_saved}
+    evidence = getattr(error, "edge_publication_diagnostics", None)
+    if not isinstance(evidence, dict):
+        return status
+    git = {}
+    if evidence.get("operation") == "push_edge_data":
+        git["operation"] = "push_edge_data"
+    if evidence.get("category") in ("hard_stop", "transient_transport", "unknown"):
+        git["category"] = evidence["category"]
+    if isinstance(evidence.get("retryAttempted"), bool):
+        git["retryAttempted"] = evidence["retryAttempted"]
+    if isinstance(evidence.get("returncode"), int):
+        git["returncode"] = evidence["returncode"]
+    for key in ("localHead", "parentHead", "remoteHeadBeforeRetry"):
+        if re.fullmatch(r"[0-9a-f]{40}", str(evidence.get(key, ""))):
+            git[key] = evidence[key]
+    output = evidence.get("outputEvidence")
+    if isinstance(output, dict):
+        safe_output = {}
+        for stream in ("stdout", "stderr"):
+            detail = output.get(stream)
+            if not isinstance(detail, dict):
+                continue
+            safe_detail = {}
+            if isinstance(detail.get("bytes"), int) and detail["bytes"] >= 0:
+                safe_detail["bytes"] = detail["bytes"]
+            if re.fullmatch(r"[0-9a-f]{64}", str(detail.get("sha256", ""))):
+                safe_detail["sha256"] = detail["sha256"]
+            if isinstance(detail.get("signals"), list):
+                safe_detail["signals"] = [
+                    signal for signal in detail["signals"]
+                    if signal in DataPublisher.output_signals
+                ]
+            safe_output[stream] = safe_detail
+        git["outputEvidence"] = safe_output
+    if git:
+        status["git"] = git
+    return status
+
+
 def resume_confirmed_delivery(state, state_path, stop_path, publisher, error, stage):
     """Once/day, resume only after the stop checkpoint proves the failed save landed.
 
@@ -544,7 +587,7 @@ def main():
                         recovered = resume_confirmed_delivery(state, path, stop_path, publisher, error, stage)
                     except Exception: pass
                 if not recovered:
-                    print(json.dumps({"status":"stopped","kind":type(error).__name__}),flush=True)
+                    print(json.dumps(stopped_status(error, stage, checkpoint_saved)), flush=True)
                     raise
             if os.environ.get("RESEARCH_FORWARD_ONCE")=="1": return
             time.sleep(max(1,60-(time.monotonic()-tick)))
