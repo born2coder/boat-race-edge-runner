@@ -440884,6 +440884,9 @@
         "t20": "model_input_incomplete",
         "t30": "model_input_incomplete"
       },
+      "final_attempt_at": "2026-12-12T09:28:22.611713+00:00",
+      "final_attempt_count": 1,
+      "final_error": "Closing grid does not match official winning payout",
       "forward_skipped_phases": {
         "t20": {
           "at": "2026-12-12T08:49:11.648612+00:00",
@@ -441056,8 +441059,56 @@
         "7dc36cc9350123d48e3e4147022d7e49f8fd975e7fdc5dd914db7ffc04579491": "2026-12-12T09:07:12.701337+00:00",
         "a15c17b0eb85f9087a1839446551374d680f67624ca4e0470e137f2188c84724": "2026-12-12T08:56:49.451091+00:00"
       },
-      "result_attempt_at": "2026-12-12T09:27:20.109064+00:00",
-      "result_error": "Official result table missing",
+      "result": {
+        "combination": "5-6-2",
+        "evidence": {
+          "obtained_at": "2026-12-12T09:28:14.294272+00:00",
+          "sha256": "4c54858a203c802454b0f1fd3fbeeb32a3cac9a45ad91ccc02b4c6c511e0d8d8",
+          "url": "https://www.boatrace.jp/owpc/pc/race/raceresult?hd=20261212&jcd=12&rno=7&_edge_minute=29951128"
+        },
+        "finishers": [
+          {
+            "finish_position": 1,
+            "lane_no": 5,
+            "racer_id": "3507",
+            "result_code": null
+          },
+          {
+            "finish_position": 2,
+            "lane_no": 6,
+            "racer_id": "4263",
+            "result_code": null
+          },
+          {
+            "finish_position": 3,
+            "lane_no": 2,
+            "racer_id": "5280",
+            "result_code": null
+          },
+          {
+            "finish_position": 4,
+            "lane_no": 3,
+            "racer_id": "4066",
+            "result_code": null
+          },
+          {
+            "finish_position": 5,
+            "lane_no": 4,
+            "racer_id": "5369",
+            "result_code": null
+          },
+          {
+            "finish_position": 6,
+            "lane_no": 1,
+            "racer_id": "4006",
+            "result_code": null
+          }
+        ],
+        "payout_per_100_yen": 128290,
+        "race_id": "BR:20261212:12:07",
+        "refunded_lanes": []
+      },
+      "result_attempt_at": "2026-12-12T09:28:14.312425+00:00",
       "roster": [
         {
           "lane_no": 1,
@@ -857822,7 +857873,7 @@
         "d4cef67b03882ffe60d3c80626d078c60f0a059326e030776b945e35fc9eae2c": "2026-12-12T08:59:15.031438+00:00",
         "dd97523e1595a3172bf4bf9aeb43cfb3f2757da6a99c9703e9037041ce068704": "2026-12-12T09:16:37.309797+00:00"
       },
-      "result_attempt_at": "2026-12-12T09:27:20.127462+00:00",
+      "result_attempt_at": "2026-12-12T09:28:14.294037+00:00",
       "result_error": "Official result table missing",
       "roster": [
         {
