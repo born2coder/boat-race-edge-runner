@@ -5,7 +5,11 @@
   },
   "date": "2026-12-14",
   "forward_last_send_completed_at": "2026-12-14T02:08:13.160557+00:00",
-  "forward_observations_ignored": [],
+  "forward_observations_ignored": [
+    "2d4c1242c98a502f8c4880f0c7335c5355fcf9d2dd339d084b5e1ec6bb58a2b5",
+    "5d576ce9efdba30fd2a6d1475d0fa581dd1084b6b2545e34800e6ff2fe69fa2a",
+    "9f2934e865666f833c9672ab3a9db66ad8c870a0dbc64e097173762f3a10091f"
+  ],
   "forward_observations_sent": [
     "7d2e5915119655b03279ca167b87b28d1a290010809cd705dad55b46c065e762",
     "f7eb5c173bf16722236cca224036b81e4d38f67e1f5f62edd457a9b131f00cf5",
@@ -157,6 +161,16 @@
     "08cd054caf7f15a458cefb0835ac0473c827152f71e2ee31db68169cd9f4f392",
     "db20f10a030ff0495c12584ab9dad4d10dae5904ac56b28a830a3b4ec7ee24bc"
   ],
+  "forward_publication_wait": {
+    "checked_at": "2026-12-14T02:10:20.372340+00:00",
+    "failures": 1,
+    "first_seen_at": "2026-12-14T02:10:20.372340+00:00",
+    "http_status": null,
+    "kind": "TimeoutError",
+    "revision": "758e8082124fe9e7d81d24c8d33ceab784594ae3",
+    "skipped_observations": 3,
+    "status": "waiting"
+  },
   "forward_results_sent": [
     "BR:20261214:23:01:3ac3dec6fc022b8372449861cabf29f189dad538c689dd94aea23540d883aec9",
     "BR:20261214:18:01:8616d1afd491d7c4b345b0dc9bcf0f42ff3c437a20cb06aded2c0cdeac9dd9ee",
