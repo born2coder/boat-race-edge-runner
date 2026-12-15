@@ -9,7 +9,7 @@
   "forward_observations_sent": [],
   "forward_results_sent": [],
   "last_error": null,
-  "last_tick_at": "2026-12-15T23:09:16.493551+00:00",
+  "last_tick_at": "2026-12-15T23:10:36.301084+00:00",
   "races": {
     "202612160301": {
       "eligible_roster": true,
@@ -3661,12 +3661,29 @@
     },
     "202612161401": {
       "deadline_evidence": {
-        "obtained_at": "2026-12-15T23:00:16.121984+00:00",
-        "sha256": "e8e2120f0e12f301eda66346503b501fbdb602c36a92f870a2ab4dcee1060ce6",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956260"
+        "obtained_at": "2026-12-15T23:10:26.823644+00:00",
+        "sha256": "71302676674f2e80c4087971f16c27b5def37c345eb736f502d81cd3d78db1ba",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956270"
       },
       "eligible_roster": true,
       "errors": {
+        "t20": {
+          "at": "2026-12-15T23:10:36.300989+00:00",
+          "evidence": {
+            "invalid_count": 1,
+            "invalid_samples": [
+              {
+                "combination": "5-4-1",
+                "value": "0.0"
+              }
+            ],
+            "observed_at": "2026-12-15T23:10:36.300798+00:00",
+            "official_update_time": "8:08",
+            "request_started_at": "2026-12-15T23:10:26.957701+00:00",
+            "source_sha256": "d30dc6dfa15de33c187ed546e11deff41d0bf3268f35b818197dc7e8aaf24658"
+          },
+          "reason": "Invalid odds"
+        },
         "t30": {
           "at": "2026-12-15T23:00:25.796159+00:00",
           "evidence": {
@@ -3702,16 +3719,21 @@
         }
       },
       "exhibition_rejections": {
+        "t20": "model_input_incomplete",
         "t30": "model_input_incomplete"
       },
       "forward_skipped_phases": {
+        "t20": {
+          "at": "2026-12-15T23:10:36.300989+00:00",
+          "reason": "Invalid odds"
+        },
         "t30": {
           "at": "2026-12-15T23:00:25.796159+00:00",
           "reason": "Invalid odds"
         }
       },
       "preview_error": {
-        "at": "2026-12-15T23:00:16.319734+00:00",
+        "at": "2026-12-15T23:10:26.881829+00:00",
         "reason": "Official numeric field missing"
       },
       "preview_status": "model_input_incomplete",
@@ -3753,9 +3775,9 @@
     },
     "202612161402": {
       "deadline_evidence": {
-        "obtained_at": "2026-12-15T23:00:16.121984+00:00",
-        "sha256": "e8e2120f0e12f301eda66346503b501fbdb602c36a92f870a2ab4dcee1060ce6",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956260"
+        "obtained_at": "2026-12-15T23:10:26.823644+00:00",
+        "sha256": "71302676674f2e80c4087971f16c27b5def37c345eb736f502d81cd3d78db1ba",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956270"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -3796,9 +3818,9 @@
     },
     "202612161403": {
       "deadline_evidence": {
-        "obtained_at": "2026-12-15T23:00:16.121984+00:00",
-        "sha256": "e8e2120f0e12f301eda66346503b501fbdb602c36a92f870a2ab4dcee1060ce6",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956260"
+        "obtained_at": "2026-12-15T23:10:26.823644+00:00",
+        "sha256": "71302676674f2e80c4087971f16c27b5def37c345eb736f502d81cd3d78db1ba",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956270"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -3839,9 +3861,9 @@
     },
     "202612161404": {
       "deadline_evidence": {
-        "obtained_at": "2026-12-15T23:00:16.121984+00:00",
-        "sha256": "e8e2120f0e12f301eda66346503b501fbdb602c36a92f870a2ab4dcee1060ce6",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956260"
+        "obtained_at": "2026-12-15T23:10:26.823644+00:00",
+        "sha256": "71302676674f2e80c4087971f16c27b5def37c345eb736f502d81cd3d78db1ba",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956270"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -3882,9 +3904,9 @@
     },
     "202612161405": {
       "deadline_evidence": {
-        "obtained_at": "2026-12-15T23:00:16.121984+00:00",
-        "sha256": "e8e2120f0e12f301eda66346503b501fbdb602c36a92f870a2ab4dcee1060ce6",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956260"
+        "obtained_at": "2026-12-15T23:10:26.823644+00:00",
+        "sha256": "71302676674f2e80c4087971f16c27b5def37c345eb736f502d81cd3d78db1ba",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956270"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -3925,9 +3947,9 @@
     },
     "202612161406": {
       "deadline_evidence": {
-        "obtained_at": "2026-12-15T23:00:16.121984+00:00",
-        "sha256": "e8e2120f0e12f301eda66346503b501fbdb602c36a92f870a2ab4dcee1060ce6",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956260"
+        "obtained_at": "2026-12-15T23:10:26.823644+00:00",
+        "sha256": "71302676674f2e80c4087971f16c27b5def37c345eb736f502d81cd3d78db1ba",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956270"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -3968,9 +3990,9 @@
     },
     "202612161407": {
       "deadline_evidence": {
-        "obtained_at": "2026-12-15T23:00:16.121984+00:00",
-        "sha256": "e8e2120f0e12f301eda66346503b501fbdb602c36a92f870a2ab4dcee1060ce6",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956260"
+        "obtained_at": "2026-12-15T23:10:26.823644+00:00",
+        "sha256": "71302676674f2e80c4087971f16c27b5def37c345eb736f502d81cd3d78db1ba",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956270"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -4011,9 +4033,9 @@
     },
     "202612161408": {
       "deadline_evidence": {
-        "obtained_at": "2026-12-15T23:00:16.121984+00:00",
-        "sha256": "e8e2120f0e12f301eda66346503b501fbdb602c36a92f870a2ab4dcee1060ce6",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956260"
+        "obtained_at": "2026-12-15T23:10:26.823644+00:00",
+        "sha256": "71302676674f2e80c4087971f16c27b5def37c345eb736f502d81cd3d78db1ba",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956270"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -4054,9 +4076,9 @@
     },
     "202612161409": {
       "deadline_evidence": {
-        "obtained_at": "2026-12-15T23:00:16.121984+00:00",
-        "sha256": "e8e2120f0e12f301eda66346503b501fbdb602c36a92f870a2ab4dcee1060ce6",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956260"
+        "obtained_at": "2026-12-15T23:10:26.823644+00:00",
+        "sha256": "71302676674f2e80c4087971f16c27b5def37c345eb736f502d81cd3d78db1ba",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956270"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -4097,9 +4119,9 @@
     },
     "202612161410": {
       "deadline_evidence": {
-        "obtained_at": "2026-12-15T23:00:16.121984+00:00",
-        "sha256": "e8e2120f0e12f301eda66346503b501fbdb602c36a92f870a2ab4dcee1060ce6",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956260"
+        "obtained_at": "2026-12-15T23:10:26.823644+00:00",
+        "sha256": "71302676674f2e80c4087971f16c27b5def37c345eb736f502d81cd3d78db1ba",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956270"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -4140,9 +4162,9 @@
     },
     "202612161411": {
       "deadline_evidence": {
-        "obtained_at": "2026-12-15T23:00:16.121984+00:00",
-        "sha256": "e8e2120f0e12f301eda66346503b501fbdb602c36a92f870a2ab4dcee1060ce6",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956260"
+        "obtained_at": "2026-12-15T23:10:26.823644+00:00",
+        "sha256": "71302676674f2e80c4087971f16c27b5def37c345eb736f502d81cd3d78db1ba",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956270"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -4183,9 +4205,9 @@
     },
     "202612161412": {
       "deadline_evidence": {
-        "obtained_at": "2026-12-15T23:00:16.121984+00:00",
-        "sha256": "e8e2120f0e12f301eda66346503b501fbdb602c36a92f870a2ab4dcee1060ce6",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956260"
+        "obtained_at": "2026-12-15T23:10:26.823644+00:00",
+        "sha256": "71302676674f2e80c4087971f16c27b5def37c345eb736f502d81cd3d78db1ba",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=14&rno=1&_edge_minute=29956270"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
