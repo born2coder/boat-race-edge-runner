@@ -320,7 +320,7 @@
     "BR:20261216:03:03:c0a06acda5684236e39707b960a0e687ccf74618479e2c5ec2e37404be0252f4"
   ],
   "last_error": null,
-  "last_tick_at": "2026-12-16T03:24:05.994229+00:00",
+  "last_tick_at": "2026-12-16T03:25:20.950968+00:00",
   "races": {
     "202612160301": {
       "calibration_shadow": {
@@ -207872,9 +207872,9 @@
         }
       },
       "deadline_evidence": {
-        "obtained_at": "2026-12-16T03:19:19.183338+00:00",
-        "sha256": "cdd7d38e2713e4195c2071b37ad6fbecd53965f1ed991476e421c550bab655c8",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956519"
+        "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+        "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
       },
       "eligible_roster": true,
       "errors": {
@@ -210063,10 +210063,21 @@
     },
     "202612161105": {
       "calibration_shadow": {},
+      "deadline_changes": [
+        {
+          "current": "2026-12-16T12:39:00+09:00",
+          "evidence": {
+            "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+            "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+            "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
+          },
+          "previous": "2026-12-16T12:31:00+09:00"
+        }
+      ],
       "deadline_evidence": {
-        "obtained_at": "2026-12-16T03:19:19.183338+00:00",
-        "sha256": "cdd7d38e2713e4195c2071b37ad6fbecd53965f1ed991476e421c550bab655c8",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956519"
+        "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+        "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
       },
       "eligible_roster": true,
       "errors": {
@@ -210095,11 +210106,7 @@
           "reason": "Official odds are stale or from the future"
         }
       },
-      "preview_error": {
-        "at": "2026-12-16T03:19:19.247387+00:00",
-        "reason": "Official numeric field missing"
-      },
-      "preview_status": "model_input_incomplete",
+      "preview_status": "official_source_ready",
       "race_date": "2026-12-16",
       "race_id": "BR:20261216:11:05",
       "race_name": "一般",
@@ -210134,6 +210141,10 @@
           "racer_id": "3461"
         }
       ],
+      "snapshot_deadlines": {
+        "75e049e8c2415f2b5f62d1756f687a148c9a8838645c5f24c72236ac3607ecb5": "2026-12-16T12:31:00+09:00",
+        "dc7cd5913c6157124310f5c4b9448a5b0940b1868eeafbe596cdce4b6c807a97": "2026-12-16T12:31:00+09:00"
+      },
       "snapshots": {
         "t10": {
           "close_at": "2026-12-16T12:31:00+09:00",
@@ -210902,16 +210913,27 @@
           "version": "edge-full120-v2"
         }
       },
-      "start_at": "2026-12-16T12:31:00+09:00",
-      "start_time_jst": "12:31",
+      "start_at": "2026-12-16T12:39:00+09:00",
+      "start_time_jst": "12:39",
       "venue": "びわこ",
       "venue_code": "11"
     },
     "202612161106": {
+      "deadline_changes": [
+        {
+          "current": "2026-12-16T13:09:00+09:00",
+          "evidence": {
+            "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+            "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+            "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
+          },
+          "previous": "2026-12-16T13:01:00+09:00"
+        }
+      ],
       "deadline_evidence": {
-        "obtained_at": "2026-12-16T03:19:19.183338+00:00",
-        "sha256": "cdd7d38e2713e4195c2071b37ad6fbecd53965f1ed991476e421c550bab655c8",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956519"
+        "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+        "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -210945,16 +210967,27 @@
         }
       ],
       "snapshots": {},
-      "start_at": "2026-12-16T13:01:00+09:00",
-      "start_time_jst": "13:01",
+      "start_at": "2026-12-16T13:09:00+09:00",
+      "start_time_jst": "13:09",
       "venue": "びわこ",
       "venue_code": "11"
     },
     "202612161107": {
+      "deadline_changes": [
+        {
+          "current": "2026-12-16T13:47:00+09:00",
+          "evidence": {
+            "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+            "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+            "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
+          },
+          "previous": "2026-12-16T13:39:00+09:00"
+        }
+      ],
       "deadline_evidence": {
-        "obtained_at": "2026-12-16T03:19:19.183338+00:00",
-        "sha256": "cdd7d38e2713e4195c2071b37ad6fbecd53965f1ed991476e421c550bab655c8",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956519"
+        "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+        "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -210988,16 +211021,27 @@
         }
       ],
       "snapshots": {},
-      "start_at": "2026-12-16T13:39:00+09:00",
-      "start_time_jst": "13:39",
+      "start_at": "2026-12-16T13:47:00+09:00",
+      "start_time_jst": "13:47",
       "venue": "びわこ",
       "venue_code": "11"
     },
     "202612161108": {
+      "deadline_changes": [
+        {
+          "current": "2026-12-16T14:14:00+09:00",
+          "evidence": {
+            "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+            "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+            "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
+          },
+          "previous": "2026-12-16T14:06:00+09:00"
+        }
+      ],
       "deadline_evidence": {
-        "obtained_at": "2026-12-16T03:19:19.183338+00:00",
-        "sha256": "cdd7d38e2713e4195c2071b37ad6fbecd53965f1ed991476e421c550bab655c8",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956519"
+        "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+        "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -211031,16 +211075,27 @@
         }
       ],
       "snapshots": {},
-      "start_at": "2026-12-16T14:06:00+09:00",
-      "start_time_jst": "14:06",
+      "start_at": "2026-12-16T14:14:00+09:00",
+      "start_time_jst": "14:14",
       "venue": "びわこ",
       "venue_code": "11"
     },
     "202612161109": {
+      "deadline_changes": [
+        {
+          "current": "2026-12-16T14:44:00+09:00",
+          "evidence": {
+            "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+            "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+            "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
+          },
+          "previous": "2026-12-16T14:36:00+09:00"
+        }
+      ],
       "deadline_evidence": {
-        "obtained_at": "2026-12-16T03:19:19.183338+00:00",
-        "sha256": "cdd7d38e2713e4195c2071b37ad6fbecd53965f1ed991476e421c550bab655c8",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956519"
+        "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+        "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -211074,16 +211129,27 @@
         }
       ],
       "snapshots": {},
-      "start_at": "2026-12-16T14:36:00+09:00",
-      "start_time_jst": "14:36",
+      "start_at": "2026-12-16T14:44:00+09:00",
+      "start_time_jst": "14:44",
       "venue": "びわこ",
       "venue_code": "11"
     },
     "202612161110": {
+      "deadline_changes": [
+        {
+          "current": "2026-12-16T15:15:00+09:00",
+          "evidence": {
+            "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+            "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+            "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
+          },
+          "previous": "2026-12-16T15:07:00+09:00"
+        }
+      ],
       "deadline_evidence": {
-        "obtained_at": "2026-12-16T03:19:19.183338+00:00",
-        "sha256": "cdd7d38e2713e4195c2071b37ad6fbecd53965f1ed991476e421c550bab655c8",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956519"
+        "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+        "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -211117,16 +211183,27 @@
         }
       ],
       "snapshots": {},
-      "start_at": "2026-12-16T15:07:00+09:00",
-      "start_time_jst": "15:07",
+      "start_at": "2026-12-16T15:15:00+09:00",
+      "start_time_jst": "15:15",
       "venue": "びわこ",
       "venue_code": "11"
     },
     "202612161111": {
+      "deadline_changes": [
+        {
+          "current": "2026-12-16T15:44:00+09:00",
+          "evidence": {
+            "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+            "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+            "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
+          },
+          "previous": "2026-12-16T15:36:00+09:00"
+        }
+      ],
       "deadline_evidence": {
-        "obtained_at": "2026-12-16T03:19:19.183338+00:00",
-        "sha256": "cdd7d38e2713e4195c2071b37ad6fbecd53965f1ed991476e421c550bab655c8",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956519"
+        "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+        "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -211160,16 +211237,27 @@
         }
       ],
       "snapshots": {},
-      "start_at": "2026-12-16T15:36:00+09:00",
-      "start_time_jst": "15:36",
+      "start_at": "2026-12-16T15:44:00+09:00",
+      "start_time_jst": "15:44",
       "venue": "びわこ",
       "venue_code": "11"
     },
     "202612161112": {
+      "deadline_changes": [
+        {
+          "current": "2026-12-16T16:12:00+09:00",
+          "evidence": {
+            "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+            "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+            "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
+          },
+          "previous": "2026-12-16T16:04:00+09:00"
+        }
+      ],
       "deadline_evidence": {
-        "obtained_at": "2026-12-16T03:19:19.183338+00:00",
-        "sha256": "cdd7d38e2713e4195c2071b37ad6fbecd53965f1ed991476e421c550bab655c8",
-        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956519"
+        "obtained_at": "2026-12-16T03:25:20.792314+00:00",
+        "sha256": "518971edef1c9b5da15dcaea7eb1d4e175eb235bd1ebdcee7523cc19f5f34a1f",
+        "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261216&jcd=11&rno=5&_edge_minute=29956525"
       },
       "eligible_roster": true,
       "race_date": "2026-12-16",
@@ -211203,8 +211291,8 @@
         }
       ],
       "snapshots": {},
-      "start_at": "2026-12-16T16:04:00+09:00",
-      "start_time_jst": "16:04",
+      "start_at": "2026-12-16T16:12:00+09:00",
+      "start_time_jst": "16:12",
       "venue": "びわこ",
       "venue_code": "11"
     },
