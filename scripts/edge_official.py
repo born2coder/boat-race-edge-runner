@@ -36,11 +36,13 @@ def page(race, kind):
             with urllib.request.urlopen(request, timeout=15) as response:
                 body = response.read()
             break
-        except urllib.error.HTTPError:
-            raise
+        except urllib.error.HTTPError as error:
+            if error.code != 403 or attempt + 1 == attempts:
+                raise
         except (TimeoutError, urllib.error.URLError):
             if attempt + 1 == attempts:
                 raise
+        time.sleep(2)
     return body.decode("utf-8"), {"url": url, "obtained_at": datetime.now(timezone.utc).isoformat(),
                                    "sha256": hashlib.sha256(body).hexdigest()}
 
@@ -228,3 +230,4 @@ def archive_result(race_id, result, evidence):
     return {"race_id": race_id, "combination": result.get("combination", ""),
             "payout_per_100_yen": result.get("payout_per_100_yen", 0), "refunded_lanes": refunds,
             "cancelled": "combination" not in result, "finishers": result.get("finishers", []), "evidence": evidence}
+

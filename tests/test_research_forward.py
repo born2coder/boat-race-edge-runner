@@ -325,6 +325,36 @@ class ForwardPayloadTests(unittest.TestCase):
                 self.assertEqual(len(evidence["source_sha256"]),64)
                 self.assertEqual(str(raised.exception),"Invalid odds")
 
+    def test_fetch_grid_retries_one_transient_official_403(self):
+        from unittest.mock import MagicMock
+        error=flow.edge.urllib.error.HTTPError("https://www.boatrace.jp/odds",403,
+            "Forbidden",Message(),io.BytesIO())
+        response=MagicMock()
+        response.__enter__.return_value.read.return_value=b"public odds fixture"
+        with patch.object(flow.edge.urllib.request,"urlopen",side_effect=[error,response]) as network, \
+             patch.object(flow.edge.time,"sleep") as delay, \
+             patch.object(flow.edge.edge_shadow,"parse_odds_html",return_value=({"1-2-3":10.0},"10:36")):
+            odds,timing=flow.edge.fetch_grid(self.race)
+        self.assertEqual(odds,{"1-2-3":10.0})
+        self.assertEqual(network.call_count,2)
+        delay.assert_called_once_with(2)
+        self.assertEqual(len(timing["source_sha256"]),64)
+
+    def test_preview_page_retries_one_transient_official_403(self):
+        from unittest.mock import MagicMock
+        error=flow.edge.urllib.error.HTTPError("https://www.boatrace.jp/beforeinfo",403,
+            "Forbidden",Message(),io.BytesIO())
+        response=MagicMock()
+        response.__enter__.return_value.read.return_value=b"official preview fixture"
+        official=flow.edge.edge_official
+        with patch.object(official.urllib.request,"urlopen",side_effect=[error,response]) as network, \
+             patch.object(official.time,"sleep") as delay:
+            html,evidence=official.page(self.race,"beforeinfo")
+        self.assertEqual(html,"official preview fixture")
+        self.assertEqual(network.call_count,2)
+        delay.assert_called_once_with(2)
+        self.assertEqual(len(evidence["sha256"]),64)
+
     def test_http_error_preserves_allowlisted_evidence_without_retry_or_secrets(self):
         headers=Message()
         headers["Retry-After"]="40"
@@ -406,4 +436,5 @@ class ForwardPayloadTests(unittest.TestCase):
             self.assertGreaterEqual(captures[0]-previous_completion,60)
 
 if __name__=="__main__":unittest.main()
+
 
