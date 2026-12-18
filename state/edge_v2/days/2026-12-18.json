@@ -822,7 +822,7 @@
     "BR:20261218:24:11:9ec932837e09bb9ee72731140c10885cd4fa566ec4a0de3b9f1b536ab61b0c05"
   ],
   "last_error": null,
-  "last_tick_at": "2026-12-18T11:31:54.975353+00:00",
+  "last_tick_at": "2026-12-18T11:33:49.606659+00:00",
   "races": {
     "202612180301": {
       "calibration_shadow": {
@@ -1128812,9 +1128812,20 @@
         "url": "https://www.boatrace.jp/owpc/pc/race/beforeinfo?hd=20261218&jcd=24&rno=12&_edge_minute=29959888"
       },
       "eligible_roster": true,
+      "errors": {
+        "t5": {
+          "at": "2026-12-18T11:33:49.606266+00:00",
+          "reason": "HTTP Error 403: Forbidden"
+        }
+      },
       "exhibition_rejections": {
         "t20": "model_input_incomplete",
-        "t30": "model_input_incomplete"
+        "t30": "model_input_incomplete",
+        "t5": "model_input_incomplete"
+      },
+      "preview_error": {
+        "at": "2026-12-18T11:33:49.527816+00:00",
+        "reason": "HTTP Error 403: Forbidden"
       },
       "preview_observations": {
         "t10": {
@@ -1128968,7 +1128979,7 @@
           }
         }
       },
-      "preview_status": "official_source_ready",
+      "preview_status": "model_input_incomplete",
       "race_date": "2026-12-18",
       "race_id": "BR:20261218:24:12",
       "race_name": "トライアル２",
