@@ -93027,7 +93027,7 @@
         "eaadd4bf2deb100b585d4b05cbbfd89b52b8fdfbefaa45b9e19b385812f1f296": "2026-12-18T04:14:31.543950+00:00",
         "fd67673a3951b8c711a190ee0d857c4c2a82243e6d9abcf2e81b879da03d7490": "2026-12-18T03:57:35.586730+00:00"
       },
-      "result_attempt_at": "2026-12-18T04:28:46.776413+00:00",
+      "result_attempt_at": "2026-12-18T04:30:09.922078+00:00",
       "result_error": "Official result table missing",
       "roster": [
         {
@@ -137657,6 +137657,9 @@
         "t20": "model_input_incomplete",
         "t30": "model_input_incomplete"
       },
+      "final_attempt_at": "2026-12-18T04:30:27.408871+00:00",
+      "final_attempt_count": 1,
+      "final_error": "Closing grid does not match official winning payout",
       "forward_skipped_phases": {
         "t30": {
           "at": "2026-12-18T03:41:07.136390+00:00",
@@ -137901,8 +137904,56 @@
         "e575496e767cfe303c574f47d130c6c5ec5733484d2f39e46eef3487e5c56332": "2026-12-18T03:59:01.663966+00:00",
         "ec65a67bb1d1cedd544f64829374793ae1db81372d61289d86b099bf2abb20cd": "2026-12-18T03:50:25.202548+00:00"
       },
-      "result_attempt_at": "2026-12-18T04:28:44.780025+00:00",
-      "result_error": "Official result table missing",
+      "result": {
+        "combination": "6-3-1",
+        "evidence": {
+          "obtained_at": "2026-12-18T04:30:09.853839+00:00",
+          "sha256": "258ca0dbbb9c457493f588ef414bf8692d7bb3df2576caa6edb6bdb78110854e",
+          "url": "https://www.boatrace.jp/owpc/pc/race/raceresult?hd=20261218&jcd=08&rno=7&_edge_minute=29959470"
+        },
+        "finishers": [
+          {
+            "finish_position": 1,
+            "lane_no": 6,
+            "racer_id": "5455",
+            "result_code": null
+          },
+          {
+            "finish_position": 2,
+            "lane_no": 3,
+            "racer_id": "4866",
+            "result_code": null
+          },
+          {
+            "finish_position": 3,
+            "lane_no": 1,
+            "racer_id": "4895",
+            "result_code": null
+          },
+          {
+            "finish_position": 4,
+            "lane_no": 2,
+            "racer_id": "4615",
+            "result_code": null
+          },
+          {
+            "finish_position": 5,
+            "lane_no": 4,
+            "racer_id": "4424",
+            "result_code": null
+          },
+          {
+            "finish_position": 6,
+            "lane_no": 5,
+            "racer_id": "5046",
+            "result_code": null
+          }
+        ],
+        "payout_per_100_yen": 308590,
+        "race_id": "BR:20261218:08:07",
+        "refunded_lanes": []
+      },
+      "result_attempt_at": "2026-12-18T04:30:09.885576+00:00",
       "roster": [
         {
           "lane_no": 1,
@@ -197470,6 +197521,138 @@
       "exhibition_rejections": {
         "t30": "model_input_incomplete"
       },
+      "final": {
+        "observed_at": "2026-12-18T04:30:28.359331+00:00",
+        "odds": {
+          "1-2-3": 4.5,
+          "1-2-4": 6.3,
+          "1-2-5": 25.0,
+          "1-2-6": 34.4,
+          "1-3-2": 7.8,
+          "1-3-4": 16.3,
+          "1-3-5": 45.1,
+          "1-3-6": 64.0,
+          "1-4-2": 15.4,
+          "1-4-3": 29.9,
+          "1-4-5": 66.6,
+          "1-4-6": 68.8,
+          "1-5-2": 75.3,
+          "1-5-3": 127.9,
+          "1-5-4": 172.5,
+          "1-5-6": 239.5,
+          "1-6-2": 138.5,
+          "1-6-3": 327.1,
+          "1-6-4": 220.5,
+          "1-6-5": 407.6,
+          "2-1-3": 11.8,
+          "2-1-4": 13.6,
+          "2-1-5": 47.6,
+          "2-1-6": 63.5,
+          "2-3-1": 38.2,
+          "2-3-4": 58.5,
+          "2-3-5": 158.9,
+          "2-3-6": 176.0,
+          "2-4-1": 50.7,
+          "2-4-3": 87.8,
+          "2-4-5": 207.3,
+          "2-4-6": 169.3,
+          "2-5-1": 311.7,
+          "2-5-3": 415.0,
+          "2-5-4": 545.3,
+          "2-5-6": 613.4,
+          "2-6-1": 496.6,
+          "2-6-3": 656.9,
+          "2-6-4": 562.4,
+          "2-6-5": 848.4,
+          "3-1-2": 55.1,
+          "3-1-4": 79.9,
+          "3-1-5": 176.3,
+          "3-1-6": 257.7,
+          "3-2-1": 82.2,
+          "3-2-4": 87.5,
+          "3-2-5": 160.7,
+          "3-2-6": 243.4,
+          "3-4-1": 170.2,
+          "3-4-2": 174.3,
+          "3-4-5": 335.5,
+          "3-4-6": 347.1,
+          "3-5-1": 424.2,
+          "3-5-2": 419.2,
+          "3-5-4": 628.9,
+          "3-5-6": 598.8,
+          "3-6-1": 1239.0,
+          "3-6-2": 997.2,
+          "3-6-4": 1545.0,
+          "3-6-5": 1203.0,
+          "4-1-2": 128.0,
+          "4-1-3": 239.0,
+          "4-1-5": 416.4,
+          "4-1-6": 387.4,
+          "4-2-1": 154.3,
+          "4-2-3": 259.6,
+          "4-2-5": 450.1,
+          "4-2-6": 419.2,
+          "4-3-1": 403.0,
+          "4-3-2": 334.1,
+          "4-3-5": 959.0,
+          "4-3-6": 875.1,
+          "4-5-1": 767.8,
+          "4-5-2": 719.2,
+          "4-5-3": 1270.0,
+          "4-5-6": 920.2,
+          "4-6-1": 851.3,
+          "4-6-2": 817.9,
+          "4-6-3": 203.8,
+          "4-6-5": 1691.0,
+          "5-1-2": 460.9,
+          "5-1-3": 744.9,
+          "5-1-4": 985.4,
+          "5-1-6": 1345.0,
+          "5-2-1": 582.1,
+          "5-2-3": 645.1,
+          "5-2-4": 900.3,
+          "5-2-6": 1625.0,
+          "5-3-1": 1245.0,
+          "5-3-2": 1245.0,
+          "5-3-4": 2215.0,
+          "5-3-6": 3090.0,
+          "5-4-1": 1910.0,
+          "5-4-2": 1353.0,
+          "5-4-3": 2275.0,
+          "5-4-6": 2478.0,
+          "5-6-1": 3015.0,
+          "5-6-2": 2478.0,
+          "5-6-3": 3250.0,
+          "5-6-4": 5006.0,
+          "6-1-2": 729.7,
+          "6-1-3": 2002.0,
+          "6-1-4": 828.8,
+          "6-1-5": 4469.0,
+          "6-2-1": 2018.0,
+          "6-2-3": 2607.0,
+          "6-2-4": 1970.0,
+          "6-2-5": 3735.0,
+          "6-3-1": 2979.0,
+          "6-3-2": 2781.0,
+          "6-3-4": 3735.0,
+          "6-3-5": 4722.0,
+          "6-4-1": 1691.0,
+          "6-4-2": 1614.0,
+          "6-4-3": 3168.0,
+          "6-4-5": 5006.0,
+          "6-5-1": 4813.0,
+          "6-5-2": 4037.0,
+          "6-5-3": 5006.0,
+          "6-5-4": 4722.0
+        },
+        "official_update_time": null,
+        "race_identity_verified": "BR:20261218:10:10",
+        "request_started_at": "2026-12-18T04:30:19.122099+00:00",
+        "source_sha256": "5a3d593b560d57deff6402daca58a39da90bf19b40f1a97f96bb93ce4faff024",
+        "validation": "official-result-payout-match"
+      },
+      "final_attempt_at": "2026-12-18T04:30:28.359542+00:00",
+      "final_attempt_count": 1,
       "preview_observations": {
         "t10": {
           "evidence": {
@@ -197784,8 +197967,56 @@
         "ed7ce3400acf11f76a10e63fd1c94eccb7900b218586c1257a116c4bba6c7794": "2026-12-18T03:51:50.945338+00:00",
         "f2642e40745696912a6e5718212bf220ca9f2d4f9885abd72f1da6f8f3496d10": "2026-12-18T04:10:05.993661+00:00"
       },
-      "result_attempt_at": "2026-12-18T04:28:46.820608+00:00",
-      "result_error": "Official result table missing",
+      "result": {
+        "combination": "2-1-5",
+        "evidence": {
+          "obtained_at": "2026-12-18T04:30:19.089655+00:00",
+          "sha256": "f043d8fb732336574cba35db0d6a11ae24338f4313046d23f18132e5a01c22ee",
+          "url": "https://www.boatrace.jp/owpc/pc/race/raceresult?hd=20261218&jcd=10&rno=10&_edge_minute=29959470"
+        },
+        "finishers": [
+          {
+            "finish_position": 1,
+            "lane_no": 2,
+            "racer_id": "3946",
+            "result_code": null
+          },
+          {
+            "finish_position": 2,
+            "lane_no": 1,
+            "racer_id": "4230",
+            "result_code": null
+          },
+          {
+            "finish_position": 3,
+            "lane_no": 5,
+            "racer_id": "5258",
+            "result_code": null
+          },
+          {
+            "finish_position": 4,
+            "lane_no": 4,
+            "racer_id": "3740",
+            "result_code": null
+          },
+          {
+            "finish_position": 5,
+            "lane_no": 3,
+            "racer_id": "4140",
+            "result_code": null
+          },
+          {
+            "finish_position": 6,
+            "lane_no": 6,
+            "racer_id": "4637",
+            "result_code": null
+          }
+        ],
+        "payout_per_100_yen": 4760,
+        "race_id": "BR:20261218:10:10",
+        "refunded_lanes": []
+      },
+      "result_attempt_at": "2026-12-18T04:30:19.121215+00:00",
       "roster": [
         {
           "lane_no": 1,
@@ -364683,7 +364914,7 @@
         "c8cfb79bc69b8582cb31db0028e11a8d4f34f8ce361f53627862291adf78a918": "2026-12-18T04:02:55.437653+00:00",
         "e2e76a4660dce8c6325ce4a2e7b92df22876a9ef4d46a5019c6c8c836fa54d78": "2026-12-18T04:08:39.232030+00:00"
       },
-      "result_attempt_at": "2026-12-18T04:28:46.798272+00:00",
+      "result_attempt_at": "2026-12-18T04:30:09.853690+00:00",
       "result_error": "Official result table missing",
       "roster": [
         {
@@ -485553,7 +485784,7 @@
         "df6ca757ffae9c9b2d46bb7b237ab87ac8b3cd0cb57ed91e8241926ec3396031": "2026-12-18T03:42:38.240386+00:00",
         "ecfa964467abb632ee5170d0a8feebfdd4cc852a0b80d67981e691cfaf823c94": "2026-12-18T03:56:12.518187+00:00"
       },
-      "result_attempt_at": "2026-12-18T04:28:55.006090+00:00",
+      "result_attempt_at": "2026-12-18T04:30:18.106973+00:00",
       "result_error": "Missing or multiple trifecta payouts; archive reconciliation required",
       "roster": [
         {
@@ -540069,6 +540300,8 @@
         "d60712cbf14c3bfd4a072380bc15904f66c2f4d857f48b15fac9b83a37cff0f5": "2026-12-18T04:21:12.724354+00:00",
         "e06f5c2f17bc2b37a9be79ae33037d3df7fd7900d239da1385a494d9e82eaf4b": "2026-12-18T04:11:32.869833+00:00"
       },
+      "result_attempt_at": "2026-12-18T04:30:08.839185+00:00",
+      "result_error": "Official result table missing",
       "roster": [
         {
           "lane_no": 1,
