@@ -1,0 +1,46 @@
+{
+  "recoveredAt": "2026-12-18T00:33:16.462928+00:00",
+  "recoveryKind": "transient_official_odds_read_timeout",
+  "sourceRunId": 50173432366,
+  "sourceJobId": 154727262164,
+  "sourceEdgeDataHead": "43f156a255f98b6fdf219d6e63b2f1bc746b5bbe",
+  "originalPause": {
+    "at": "2026-12-18T00:00:51.301210+00:00",
+    "kind": "RuntimeError",
+    "stage": "capture",
+    "observationErrors": [
+      {
+        "at": "2026-12-18T00:00:51.277501+00:00",
+        "phase": "t15",
+        "raceId": "BR:20261218:10:02",
+        "reason": "The read operation timed out"
+      },
+      {
+        "at": "2026-12-18T00:00:51.277472+00:00",
+        "phase": "t30",
+        "raceId": "BR:20261218:21:03",
+        "reason": "The read operation timed out"
+      }
+    ]
+  },
+  "evidence": {
+    "checkpointSaved": true,
+    "latestStoredObservationAt": "2026-12-17T23:59:25.006+00:00",
+    "latestStoredObservationCount": 21,
+    "officialPreviewReadBeforeFailureAt": [
+      "2026-12-18T00:00:34.130643+00:00",
+      "2026-12-18T00:00:36.029021+00:00"
+    ],
+    "databaseRecordingEnabled": true,
+    "databaseStoppedReason": null,
+    "databaseLeasePresent": false,
+    "competingWorkflowRuns": 0
+  },
+  "reason": "Two concurrent official odds reads exceeded the bounded 15-second timeout after the same run had received official preview pages. The saved checkpoint and pause marker are intact; database admission controls are healthy. Treat as one transient upstream transport failure and allow one normal fresh-data restart. A repeated failure must stop again.",
+  "safety": {
+    "noOldObservationReplay": true,
+    "noDatabaseControlOverride": true,
+    "noLimitChange": true,
+    "allowedNormalRestarts": 1
+  }
+}
