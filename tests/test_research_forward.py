@@ -222,6 +222,26 @@ class ForwardPayloadTests(unittest.TestCase):
                 "at":self.now.isoformat(),"reason":"HTTP Error 503: Service Unavailable"}])
             self.assertNotIn("forward_observations_sent",saved)
 
+    def test_one_official_transport_tick_is_skipped_but_same_day_recurrence_stops(self):
+        self.race["snapshots"]={}
+        self.race["errors"]={"t15":{"at":self.now.isoformat(),
+                                           "reason":"The read operation timed out"}}
+        with tempfile.TemporaryDirectory() as folder,patch("builtins.print"):
+            path=Path(folder)/"day.json"
+            flow.check_observations(self.state,self.now,path)
+            marker=self.state["forward_official_transport_deferral"]
+            self.assertEqual(marker["skippedPhases"],1)
+            self.assertIn("t15",self.race["forward_skipped_phases"])
+
+            later=self.now+timedelta(minutes=1)
+            other=copy.deepcopy(self.race)
+            other["race_id"]="BR:20261008:02:01"
+            other["errors"]={"t30":{"at":later.isoformat(),
+                                            "reason":"HTTP Error 403: Forbidden"}}
+            self.state["races"]["202610080201"]=other
+            with self.assertRaises(RuntimeError):
+                flow.check_observations(self.state,later,path)
+
     def test_stale_odds_are_excluded_once_per_phase_without_stopping_other_races(self):
         self.race["snapshots"]={}
         self.race["errors"]={"t15":{"at":self.now.isoformat(),"reason":"Official odds are stale or from the future"}}
