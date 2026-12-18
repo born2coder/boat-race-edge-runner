@@ -296,6 +296,17 @@ def check_observations(state, since, path):
                            "Official odds timestamp missing",
                            "Request completed outside its prospective window",
                            "Invalid odds"}
+        transport_reasons = {"The read operation timed out", "HTTP Error 403: Forbidden"}
+        # Isolate one upstream transport incident per service day. The failed
+        # phases are excluded, never replayed; another incident still stops.
+        first_transport = (any(error["reason"] in transport_reasons for error in errors)
+                           and not state.get("forward_official_transport_deferral"))
+        if first_transport:
+            affected = [error for error in errors if error["reason"] in transport_reasons]
+            state["forward_official_transport_deferral"] = {
+                "at": min(error["at"] for error in affected),
+                "skippedPhases": len(affected),
+            }
         fatal = []
         for error in errors:
             # A withdrawal leaves 5P3=60 prices; other missing prices also
@@ -303,7 +314,9 @@ def check_observations(state, since, path):
             # odds or retry the phase. Out-of-range odds likewise reject the
             # whole grid, not other races. Unknown failures still stop.
             incomplete = re.fullmatch(r"Official odds grid was incomplete: (\d{1,3})/120", error["reason"])
-            if error["reason"] in quality_reasons or (incomplete and int(incomplete[1]) < 120):
+            if (error["reason"] in quality_reasons
+                    or (incomplete and int(incomplete[1]) < 120)
+                    or (first_transport and error["reason"] in transport_reasons)):
                 race = state["races"][edge.raw_id(error["raceId"])]
                 race.setdefault("forward_skipped_phases", {}).setdefault(error["phase"],
                     {"at": error["at"], "reason": error["reason"]})
