@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-18T00:36:00+00:00",
+  "sourceStopAt": "2026-12-18T00:00:51.301210+00:00",
+  "sourceRunId": 50173432366,
+  "attemptedRecoveryCommit": "64dc7bb98955e765311905a5f839338f83656e34",
+  "action": "recovery_retracted_before_restart",
+  "reason": "Prior one-time recovery of an official odds source failure was found at edge-data commit 6659221c57dd0e244a1e57955ff9516c6c447f3a (2026-12-05). This event is another official odds source transport failure and is treated as recurrence; the existing recovery limit must not be reset.",
+  "priorIncident": {
+    "stoppedAt": "2026-12-05T09:31:15.044216+00:00",
+    "kind": "official_odds_http_403",
+    "recoveryCommit": "6659221c57dd0e244a1e57955ff9516c6c447f3a"
+  },
+  "safety": {
+    "restartPerformed": false,
+    "persistentPauseRestored": true
+  }
+}
