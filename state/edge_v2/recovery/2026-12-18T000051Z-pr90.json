@@ -1,0 +1,22 @@
+{
+  "recoveredAt": "2026-12-18T00:40:00+00:00",
+  "recoveryKind": "official_odds_transport_deferral_after_pr90",
+  "sourceRunId": 50173432366,
+  "sourceJobId": 154727262164,
+  "sourceStopAt": "2026-12-18T00:00:51.301210+00:00",
+  "sourceEdgeDataHead": "94a139144b152142329575455541f536af2d4821",
+  "fix": {
+    "pullRequest": 90,
+    "mergeCommit": "71837065cec4dcdb2147fd116aedd01fc3e14498",
+    "tests": "26 passed",
+    "vercelCheck": "success"
+  },
+  "reason": "PR #90 bounds the first official odds timeout/403 to the affected prospective phases and preserves a persistent stop on a second service-day incident. This recovery seeds today's deferral marker and marks only the two failed phases skipped, so no failed or old observation can be replayed.",
+  "safety": {
+    "noOldObservationReplay": true,
+    "noDatabaseControlOverride": true,
+    "noLimitChange": true,
+    "remainingTransportDeferralsToday": 0,
+    "allowedNormalRestarts": 1
+  }
+}
