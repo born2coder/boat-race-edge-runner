@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
@@ -72,9 +73,25 @@ def fetch_grid(race, verify_identity=False):
     started = utcnow()
     url = edge_shadow.ODDS_URL.format(date=race["race_date"].replace("-", ""),
                                       venue=int(race["venue_code"]), race_no=race["race_no"])
-    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 FuneNoKotowari/2.0"})
-    with urllib.request.urlopen(request, timeout=15) as response:
-        html = response.read().decode("utf-8")
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 FuneNoKotowari/2.0",
+        "Accept": "text/html,application/xhtml+xml",
+    })
+    # A brief official-site transport interruption must not consume a
+    # prospective phase. Retry once inside the same window; a second failure
+    # still reaches the daily transport guard unchanged.
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(request, timeout=15) as response:
+                html = response.read().decode("utf-8")
+            break
+        except urllib.error.HTTPError as error:
+            if error.code != 403 or attempt:
+                raise
+        except (TimeoutError, urllib.error.URLError):
+            if attempt:
+                raise
+        time.sleep(2)
     if verify_identity:
         edge_official.document(html, race, "odds3t")
     odds, official = edge_shadow.parse_odds_html(html)
@@ -475,4 +492,5 @@ class Observer:
                     race["final_error"] = str(error)[:180]
                     if isinstance(error, urllib.error.HTTPError) and error.code in (401, 403, 429):
                         raise
+
 
