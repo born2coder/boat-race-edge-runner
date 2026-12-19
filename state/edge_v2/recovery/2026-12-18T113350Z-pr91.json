@@ -1,0 +1,28 @@
+{
+  "preparedAt": "2026-12-19T00:32:29Z",
+  "recoveryKind": "operator_authorized_restart_after_pr91",
+  "sourceRunId": 50267113727,
+  "sourceJobId": 155105925784,
+  "sourceStopAt": "2026-12-18T11:33:50.006072+00:00",
+  "sourceEdgeDataHead": "974c2f07e70e4c20ae9b81f1bfaa6d433cbc3719",
+  "originalMarkerPath": "state/edge_v2/recovery/2026-12-18T113350Z.json",
+  "fix": {
+    "pullRequest": 91,
+    "mergeCommit": "0c6fb90902ba6af66b3a81522efb00917684a0ed",
+    "vercelCheck": "success"
+  },
+  "reason": "The operator expressly authorized one restart of the December 18 persistent capture stop for the next service day. The affected public odds and before-info pages are readable and PR #91 adds a bounded retry while keeping the existing daily stop thresholds.",
+  "beforeRestart": {
+    "raceDate": "2026-12-19",
+    "observationCount": 0,
+    "lastObservationAt": null,
+    "recordingEnabled": true,
+    "leasePresent": false
+  },
+  "safety": {
+    "noOldObservationReplay": true,
+    "noDatabaseControlOverride": true,
+    "noLimitChange": true,
+    "allowedNormalRestarts": 1
+  }
+}
