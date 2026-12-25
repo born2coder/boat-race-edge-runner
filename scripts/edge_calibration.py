@@ -15,6 +15,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 VERSION = "edge-calibration-v4"
+from scripts import biweekly_strategy as biweekly
 from scripts import calibration_strategy as strategy
 from scripts import market_strategy as market
 COMBOS = {"-".join(x) for x in itertools.permutations("123456", 3)}
@@ -277,6 +278,12 @@ def build_report(days, as_of, model_sha):
     report["forwardComparison"] = strategy.frozen_forward(rows)
     report["factorialForwardComparison"] = strategy.factorial_forward(rows)
     report["marketForwardComparison"] = market.forward(rows)
+    if as_of > biweekly.FIRST_RACE_DATE:
+        report["biweeklyForwardComparison"] = {
+            "experimentId": biweekly.EXPERIMENT,
+            "phase": biweekly.PHASE,
+            **biweekly.forward(rows),
+        }
     digest = hashlib.sha256(json.dumps(report, sort_keys=True, allow_nan=False).encode()).hexdigest()
     report["artifactId"] = VERSION + ":" + digest[:20]
     return report
@@ -310,6 +317,9 @@ def shadow_snapshot(snapshot, report):
     market_shadow = ({"marketExperimentId": market.EXPERIMENT,
                       "marketDecisions": market.selections(snapshot["exhibition"], snapshot["odds"])}
                      if report.get("version") == VERSION else {})
+    if snapshot.get("phase") == biweekly.PHASE and observed_date >= biweekly.FIRST_RACE_DATE:
+        market_shadow.update(biweeklyExperimentId=biweekly.EXPERIMENT,
+                             biweeklyDecisions=biweekly.selections(snapshot["exhibition"], snapshot["odds"]))
     return {"artifactId": report["artifactId"], "mode": "shadow", "status": phase["status"], **factorial,
             **market_shadow,
             "calibratedProbability": p, "estimatedFinalOdds": mean, "lowerFinalOdds": lower,
